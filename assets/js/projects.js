@@ -85,24 +85,6 @@ window.PROJECTS=[
       </div>`,
   },
   {
-    title: "Sr. Enxoval",
-    status: "No ar",
-    filter: "sys",
-    color: "c-infra",
-    desc: "Site de locação de enxoval com catálogo, cálculo de diárias e pedido pelo WhatsApp. O painel administrativo gera um catálogo em PDF.",
-    chips: ["Vite", "JavaScript", "Supabase"],
-    link: {text: "srenxoval.com.br", href: "https://srenxoval.com.br"},
-    en: {
-      status: "Live",
-      desc: "Linen rental website with catalog, daily rate calculation and ordering via WhatsApp. The admin panel generates a PDF catalog.",
-    },
-    shot: `
-      <div class="win">
-        <div class="sk" style="height:46px;margin-bottom:8px"></div>
-        <div class="row"><div class="sk" style="height:34px;flex:1"></div><div class="sk" style="height:34px;flex:1"></div><div class="sk c" style="height:34px;flex:1;opacity:.5"></div></div>
-      </div>`,
-  },
-  {
     title: "Estoque, CMV e Metas",
     status: "Em uso",
     filter: "sys",
