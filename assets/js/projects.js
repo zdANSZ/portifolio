@@ -4,6 +4,7 @@
    filter          botão de filtro: "sys" (Sistemas), "infra" (Infraestrutura), "study" (Estudos e pessoais)
    color           variável de cor do card: node, accent, c-data, c-infra, c-ai
    wide            ocupa duas colunas na grade
+   destaque        mostra o selo "Destaque" na imagem do card
    link            {text} vira rótulo; {text, href} vira link externo
    image           (opcional) captura da tela, mostrada no lugar do shot
    demo            (opcional) caminho da demonstração navegável, com dados fictícios
@@ -11,29 +12,90 @@
    shot            miniatura decorativa (HTML com blocos .sk) mostrada no topo do card */
 window.PROJECTS=[
   {
-    title: "Sistema de Gestão Hoteleira",
+    title: "Vekra",
+    status: "Em uso",
+    filter: "sys",
+    image: "assets/img/projetos/vekra.webp",
+    color: "accent",
+    wide: true,
+    destaque: true,
+    desc: "Produção de conteúdo para criadores, do vídeo bruto ao post no ar. Transcreve com Whisper, edita e legenda com ffmpeg no estilo de cada criador, envia para aprovação pelo WhatsApp, agenda e publica pela API do Instagram, coleta métricas diárias e gera roteiros semanais com agentes de IA. Nasceu como o pipeline de um criador e virou um app multicliente com planos.",
+    chips: ["Python", "Whisper", "ffmpeg", "Supabase", "pg_cron", "Instagram Graph API", "Claude"],
+    link: {text: "Em uso com um criador"},
+    en: {
+      status: "In use",
+      desc: "Content production for creators, from raw video to a published post. Transcribes with Whisper, edits and captions with ffmpeg in each creator's style, sends drafts for approval on WhatsApp, schedules and publishes through the Instagram API, collects daily metrics and writes weekly scripts with AI agents. It started as one creator's pipeline and became a multi-client app with plans.",
+      link: {text: "In use with a creator"},
+    },
+  },
+  {
+    title: "Mídia kit Lucas Pugliessa",
+    status: "Entregue",
+    filter: "sys",
+    image: "assets/img/projetos/lucas-pugliessa.webp",
+    color: "c-ai",
+    desc: "Landing page de mídia kit para um criador de conteúdo, com storytelling por rolagem: atos fixos na tela, frames desenhados em canvas, tipografia gigante em camadas e transições contínuas.",
+    chips: ["Vite", "JavaScript", "GSAP", "ScrollTrigger", "Lenis"],
+    link: {text: "Projeto para cliente"},
+    en: {
+      title: "Lucas Pugliessa media kit",
+      status: "Delivered",
+      desc: "Media kit landing page for a content creator, with scroll-driven storytelling: pinned acts, frames drawn on canvas, layered giant typography and continuous transitions.",
+      link: {text: "Client project"},
+    },
+  },
+  {
+    title: "Rota D'Biagy",
     status: "Em produção",
     filter: "sys",
+    image: "assets/img/projetos/rota-dbiagy.webp",
     color: "node",
     wide: true,
-    image: "assets/img/projetos/gestao-hoteleira.webp",
-    demo: "demos/gestao-hoteleira/index.html",
-    desc: "Sistema de gestão operacional de uma rede de pousadas, usado diariamente pelos setores de governança, manutenção, compras e estoque. Inclui autenticação com acesso por cargo, trilha de auditoria, upload de documentos e testes automatizados da API.",
-    chips: ["PHP", "JavaScript", "PostgreSQL", "Supabase", "Tailwind"],
-    link: {text: "Uso interno"},
+    destaque: true,
+    desc: "Guia digital da estadia nas pousadas da Família D'Biagy, em Campos do Jordão, que substituiu um app alugado e o PDF de dicas. Aberto pelo QR code do quarto, em português e inglês: tudo o que a casa oferece, o cardápio da Forneria, 55 lugares da cidade, roteiros no mapa com o caminho mais curto, previsão do tempo para os dias da viagem e atalho para o check-in online. PWA com 177 testes automatizados.",
+    chips: ["Next.js", "React", "TypeScript", "Tailwind", "Leaflet", "PWA", "Vitest"],
+    link: {text: "app.familiadbiagy.com.br", href: "https://app.familiadbiagy.com.br/"},
     en: {
-      title: "Hotel Management System",
       status: "In production",
-      desc: "Operations management system for a chain of inns, used daily by housekeeping, maintenance, purchasing and inventory teams. Includes role-based access, audit trail, document uploads and automated API tests.",
-      link: {text: "Internal use"},
+      desc: "Digital stay guide for the Família D'Biagy inns in Campos do Jordão, replacing a rented app and the tips PDF. Opened from the room's QR code, in Portuguese and English: everything the inn offers, the Forneria menu, 55 places around town, routes on a map ordered by the shortest path, the weather forecast for the trip days and a shortcut to online check-in. A PWA with 177 automated tests.",
+    },
+  },
+  {
+    title: "Cardápio Forneria D'Biagy",
+    status: "Entregue",
+    filter: "sys",
+    image: "assets/img/projetos/forneria.webp",
+    color: "c-infra",
+    desc: "Cardápio digital da pizzaria das pousadas: entradas, pizzas salgadas e doces, bebidas e carta de vinhos, com pedido pelo WhatsApp. O conteúdo depois passou a fazer parte do Rota D'Biagy.",
+    chips: ["HTML", "CSS", "JavaScript"],
+    link: {text: "GitHub", href: "https://github.com/zdANSZ/cardapio-web"},
+    en: {
+      title: "Forneria D'Biagy menu",
+      status: "Delivered",
+      desc: "Digital menu for the inns' pizzeria: starters, savory and sweet pizzas, drinks and wine list, with ordering on WhatsApp. Its content later became part of Rota D'Biagy.",
+    },
+  },
+  {
+    title: "Zapedix",
+    status: "Em produção",
+    filter: "sys",
+    image: "assets/img/projetos/zapedix.webp",
+    color: "accent",
+    wide: true,
+    destaque: true,
+    desc: "SaaS multi-tenant de cardápio digital: o pedido chega pronto no WhatsApp da loja. Painel com crediário, faturamento e catálogo, com isolamento de dados por cliente e suíte de testes de permissão.",
+    chips: ["PostgreSQL", "Supabase", "Node.js", "Chart.js"],
+    link: {text: "zapedix.com.br", href: "https://www.zapedix.com.br/"},
+    en: {
+      status: "In production",
+      desc: "Multi-tenant SaaS digital menu: orders arrive ready in the store's WhatsApp. Dashboard with store credit, billing and catalog, per-tenant data isolation and a permission test suite.",
     },
     shot: `
       <div class="win">
-        <div class="row" style="height:100%">
-          <div class="col" style="flex:.28"><div class="sk c" style="height:10px;width:70%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px;width:60%"></div><div class="sk" style="height:8px;width:75%"></div></div>
-          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk c" style="height:34px;opacity:.6"></div><div class="sk" style="height:34px"></div></div>
-          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px"></div></div>
-          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk c" style="height:34px;opacity:.35"></div></div>
+        <div class="row" style="flex-wrap:wrap;gap:8px">
+          <div class="col" style="flex:1 1 40%"><div class="sk" style="height:40px"></div><div class="sk" style="height:7px;width:70%"></div></div>
+          <div class="col" style="flex:1 1 40%"><div class="sk" style="height:40px"></div><div class="sk" style="height:7px;width:55%"></div></div>
+          <div class="sk c" style="height:18px;flex:1 1 100%;opacity:.7"></div>
         </div>
       </div>`,
   },
@@ -62,49 +124,98 @@ window.PROJECTS=[
       </div>`,
   },
   {
-    title: "Zapedix",
-    status: "Em produção",
+    title: "Prospekta",
+    status: "Em desenvolvimento",
+    statusKind: "dev",
     filter: "sys",
-    color: "accent",
+    color: "c-ai",
     wide: true,
-    image: "assets/img/projetos/zapedix.webp",
-    desc: "SaaS multi-tenant de cardápio digital: o pedido chega pronto no WhatsApp da loja. Painel com crediário, faturamento e catálogo, com isolamento de dados por cliente e suíte de testes de permissão.",
-    chips: ["PostgreSQL", "Supabase", "Node.js", "Chart.js"],
-    link: {text: "zapedix.com.br", href: "https://www.zapedix.com.br/"},
+    destaque: true,
+    desc: "SaaS de prospecção pelo WhatsApp para quem vende a empresas: busca empresas no Google Maps e um assistente de IA aborda os donos com a oferta do usuário, passando a conversa para ele quando alguém se interessa. Regras fixas barram promessas e links, dados sensíveis são mascarados antes de ir à IA e cada chamada registra tokens e custo por usuário.",
+    chips: ["Next.js", "TypeScript", "Supabase", "RLS", "Claude API", "Google Places API"],
+    link: {text: "Acesso por convite"},
     en: {
-      status: "In production",
-      desc: "Multi-tenant SaaS digital menu: orders arrive ready in the store's WhatsApp. Dashboard with store credit, billing and catalog, per-tenant data isolation and a permission test suite.",
+      status: "In development",
+      desc: "WhatsApp prospecting SaaS for people who sell to businesses: it finds companies on Google Maps and an AI assistant reaches out to the owners with the user's offer, handing the conversation over when someone is interested. Fixed rules block promises and links, sensitive data is masked before it reaches the AI and every call logs tokens and cost per user.",
+      link: {text: "Invite only"},
     },
     shot: `
       <div class="win">
-        <div class="row" style="flex-wrap:wrap;gap:8px">
-          <div class="col" style="flex:1 1 40%"><div class="sk" style="height:40px"></div><div class="sk" style="height:7px;width:70%"></div></div>
-          <div class="col" style="flex:1 1 40%"><div class="sk" style="height:40px"></div><div class="sk" style="height:7px;width:55%"></div></div>
-          <div class="sk c" style="height:18px;flex:1 1 100%;opacity:.7"></div>
+        <div class="row" style="height:100%">
+          <div class="col" style="flex:.9"><div class="sk" style="height:9px;width:60%"></div><div class="sk" style="height:26px"></div><div class="sk" style="height:26px"></div><div class="sk c" style="height:26px;opacity:.45"></div><div class="sk" style="height:26px"></div></div>
+          <div class="col" style="flex:1.1;background:var(--surface);border-radius:8px;padding:10px">
+            <div class="sk" style="height:20px;width:70%;border-radius:10px 10px 10px 2px"></div>
+            <div class="sk c" style="height:20px;width:58%;align-self:flex-end;border-radius:10px 10px 2px 10px;opacity:.55"></div>
+            <div class="sk" style="height:20px;width:46%;border-radius:10px 10px 10px 2px"></div>
+            <div class="sk c" style="height:8px;width:38%;align-self:center;opacity:.8;margin-top:4px"></div>
+          </div>
         </div>
       </div>`,
   },
   {
-    title: "Estoque, CMV e Metas",
-    status: "Em uso",
+    title: "trilha",
+    status: "Em desenvolvimento",
+    statusKind: "dev",
+    filter: "study",
+    color: "node",
+    desc: "Plataforma de aulas de inglês no estilo Notion com Duolingo: o professor monta leituras e 13 tipos de exercício com a ajuda de um coprofessor de IA, e cada aluno entra por um link exclusivo, com XP, sequência de dias e trilha de missões.",
+    chips: ["React", "Vite", "Supabase", "Tailwind", "IA"],
+    link: {text: "Projeto pessoal"},
+    en: {
+      status: "In development",
+      desc: "English lessons platform in a Notion-meets-Duolingo style: teachers build readings and 13 exercise types with an AI co-teacher, and each student joins through a private link, with XP, streaks and a mission path.",
+      chips: ["React", "Vite", "Supabase", "Tailwind", "AI"],
+      link: {text: "Personal project"},
+    },
+    shot: `
+      <div class="win" style="display:flex;flex-direction:column;align-items:center;gap:9px">
+        <div class="sk" style="height:8px;width:55%"></div>
+        <div class="row" style="justify-content:center;gap:16px;margin-top:4px"><div class="sk c" style="width:34px;height:34px;border-radius:50%;opacity:.8"></div></div>
+        <div class="row" style="justify-content:center;gap:16px;padding-left:46px"><div class="sk c" style="width:34px;height:34px;border-radius:50%;opacity:.55"></div></div>
+        <div class="row" style="justify-content:center;gap:16px;padding-right:46px"><div class="sk" style="width:34px;height:34px;border-radius:50%"></div></div>
+      </div>`,
+  },
+  {
+    title: "Sistema de Gestão Hoteleira",
+    status: "Em produção",
     filter: "sys",
-    color: "c-data",
-    desc: "SPA para um restaurante controlar estoque, compras e custo da mercadoria vendida, com leitor de código de barras e painel de indicadores com metas diárias, semanais e mensais.",
-    chips: ["JavaScript", "Supabase", "PostgreSQL"],
+    image: "assets/img/projetos/gestao-hoteleira.webp",
+    demo: "demos/gestao-hoteleira/index.html",
+    color: "node",
+    wide: true,
+    desc: "Sistema de gestão operacional de uma rede de pousadas, usado diariamente pelos setores de governança, manutenção, compras e estoque. Inclui autenticação com acesso por cargo, trilha de auditoria, upload de documentos e testes automatizados da API.",
+    chips: ["PHP", "JavaScript", "PostgreSQL", "Supabase", "Tailwind"],
     link: {text: "Uso interno"},
     en: {
-      title: "Inventory, COGS & Goals",
-      status: "In use",
-      desc: "SPA for a restaurant to manage inventory, purchases and cost of goods sold, with a barcode scanner and a KPI dashboard with daily, weekly and monthly goals.",
+      title: "Hotel Management System",
+      status: "In production",
+      desc: "Operations management system for a chain of inns, used daily by housekeeping, maintenance, purchasing and inventory teams. Includes role-based access, audit trail, document uploads and automated API tests.",
       link: {text: "Internal use"},
     },
     shot: `
       <div class="win">
-        <div class="row" style="align-items:flex-end;height:70px;gap:6px">
-          <div class="sk" style="height:40%;flex:1"></div><div class="sk" style="height:65%;flex:1"></div><div class="sk c" style="height:90%;flex:1;opacity:.6"></div><div class="sk" style="height:55%;flex:1"></div><div class="sk" style="height:75%;flex:1"></div><div class="sk" style="height:50%;flex:1"></div>
+        <div class="row" style="height:100%">
+          <div class="col" style="flex:.28"><div class="sk c" style="height:10px;width:70%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px;width:60%"></div><div class="sk" style="height:8px;width:75%"></div></div>
+          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk c" style="height:34px;opacity:.6"></div><div class="sk" style="height:34px"></div></div>
+          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px"></div></div>
+          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk c" style="height:34px;opacity:.35"></div></div>
         </div>
-        <div class="sk" style="height:8px;margin-top:10px;width:60%"></div>
       </div>`,
+  },
+  {
+    title: "Restaurante Milá",
+    status: "Em uso",
+    filter: "sys",
+    image: "assets/img/projetos/restaurante-mila.webp",
+    color: "c-data",
+    desc: "Dois sistemas para um restaurante. No estoque, a compra nasce da contagem e passa por crítica, cotação entre fornecedores e pedidos separados por fornecedor. No logbook dos turnos, a IA lê as notas de fechamento por foto, o caixa é conferido às cegas e o bot avisa no WhatsApp quando não bate.",
+    chips: ["JavaScript", "Supabase", "Edge Functions", "Gemini", "Vercel"],
+    link: {text: "Uso interno"},
+    en: {
+      status: "In use",
+      desc: "Two systems for a restaurant. In inventory, purchases start from the stock count and go through review, supplier quotes and orders split by supplier. In the shift logbook, AI reads closing receipts from photos, the cash count is blind-checked and a bot warns on WhatsApp when it doesn't match.",
+      link: {text: "Internal use"},
+    },
   },
   {
     title: "Infraestrutura em nuvem",
@@ -131,6 +242,51 @@ window.PROJECTS=[
       </div>`,
   },
   {
+    title: "Compila",
+    status: "MVP",
+    statusKind: "dev",
+    filter: "study",
+    image: "assets/img/projetos/compila.webp",
+    color: "node",
+    desc: "Plataforma de prática de programação com trilhas de SQL, Python, Java, C e C++ e mais de 460 exercícios com correção automática na hora. SQL e Python rodam no navegador; Java, C e C++ são compilados num servidor isolado. A IA roda pela conta de cada usuário, sem custo de API para a plataforma.",
+    chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "IA"],
+    link: {text: "compila.vercel.app", href: "https://compila.vercel.app/"},
+    en: {
+      status: "MVP",
+      desc: "Coding practice platform with SQL, Python, Java, C and C++ tracks and over 460 exercises with instant automatic grading. SQL and Python run in the browser; Java, C and C++ are compiled on an isolated server. AI runs on each user's own account, with no API cost for the platform.",
+      chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "AI"],
+    },
+    shot: `
+      <div class="win">
+        <div class="row"><div class="col" style="flex:.9"><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:65%"></div><div class="sk c" style="height:20px;width:45%;opacity:.6;margin-top:6px"></div></div>
+        <div class="col" style="flex:1.1;background:var(--surface);border-radius:6px;padding:8px"><div class="sk" style="height:6px;width:50%"></div><div class="sk" style="height:6px;width:80%"></div><div class="sk" style="height:6px;width:40%"></div><div class="sk" style="height:6px;width:70%"></div></div></div>
+      </div>`,
+  },
+  {
+    title: "Cluster de servidores",
+    status: "IFSP",
+    statusKind: "acad",
+    filter: "infra",
+    color: "c-data",
+    desc: "Servidor da faculdade montado a partir de três PCs: instalei Debian 13 em cada nó, formei um cluster Docker Swarm com um manager e dois workers, configurei armazenamento compartilhado via NFS, firewall com UFW, rede privada entre os nós com Tailscale e acesso remoto com serviços systemd que sobem sozinhos no boot.",
+    chips: ["Debian", "Docker", "Docker Swarm", "NFS", "Tailscale", "systemd"],
+    link: {text: "Projeto da faculdade"},
+    en: {
+      title: "Server cluster",
+      status: "IFSP",
+      desc: "College server built from three PCs: installed Debian 13 on each node, formed a Docker Swarm cluster with one manager and two workers, set up shared storage over NFS, UFW firewall, a private network between nodes with Tailscale and remote access via systemd services that start on boot.",
+      link: {text: "College project"},
+    },
+    shot: `
+      <div class="win" style="display:flex;align-items:center;justify-content:center;gap:10px;padding-top:24px">
+        <div class="col" style="flex:0 0 auto;align-items:center;gap:6px"><div class="sk c" style="width:46px;height:38px;opacity:.6"></div><span style="font:11px var(--mono);color:var(--fg)">manager</span></div>
+        <div class="sk" style="height:2px;width:14px"></div>
+        <div class="col" style="flex:0 0 auto;align-items:center;gap:6px"><div class="sk" style="width:46px;height:38px"></div><span style="font:11px var(--mono);color:var(--dim)">worker</span></div>
+        <div class="sk" style="height:2px;width:14px"></div>
+        <div class="col" style="flex:0 0 auto;align-items:center;gap:6px"><div class="sk" style="width:46px;height:38px"></div><span style="font:11px var(--mono);color:var(--dim)">worker</span></div>
+      </div>`,
+  },
+  {
     title: "API Proteção Animal",
     status: "Acadêmico",
     statusKind: "acad",
@@ -153,29 +309,19 @@ window.PROJECTS=[
       </div>`,
   },
   {
-    title: "Cluster de servidores",
-    status: "IFSP",
-    statusKind: "acad",
-    filter: "infra",
+    title: "Plano de Voo EMCA",
+    status: "Em uso",
+    filter: "study",
+    image: "assets/img/projetos/emca.webp",
     color: "c-data",
-    wide: true,
-    desc: "Servidor da faculdade montado a partir de três PCs: instalei Debian 13 em cada nó, formei um cluster Docker Swarm com um manager e dois workers, configurei armazenamento compartilhado via NFS, firewall com UFW, rede privada entre os nós com Tailscale e acesso remoto com serviços systemd que sobem sozinhos no boot.",
-    chips: ["Debian", "Docker", "Docker Swarm", "NFS", "Tailscale", "systemd"],
-    link: {text: "Projeto da faculdade"},
+    desc: "App de estudos para a prova da EMCA 2027: 561 questões de provas anteriores (2014 a 2024) em Português, Matemática, Física e Inglês, teoria por assunto, treino inteligente pelos pontos fracos, simulados e meta semanal. Funciona sem servidor e guarda o progresso no aparelho.",
+    chips: ["HTML", "CSS", "JavaScript"],
+    link: {text: "Projeto pessoal"},
     en: {
-      title: "Server cluster",
-      status: "IFSP",
-      desc: "College server built from three PCs: installed Debian 13 on each node, formed a Docker Swarm cluster with one manager and two workers, set up shared storage over NFS, UFW firewall, a private network between nodes with Tailscale and remote access via systemd services that start on boot.",
-      link: {text: "College project"},
+      status: "In use",
+      desc: "Study app for the EMCA 2027 exam: 561 past-exam questions (2014 to 2024) in Portuguese, Math, Physics and English, theory by topic, smart practice focused on weak spots, mock exams and a weekly goal. Runs without a server and keeps progress on the device.",
+      link: {text: "Personal project"},
     },
-    shot: `
-      <div class="win" style="display:flex;align-items:center;justify-content:center;gap:clamp(12px,4vw,40px);padding-top:24px">
-        <div class="col" style="flex:0 0 auto;align-items:center;gap:6px"><div class="sk c" style="width:64px;height:48px;opacity:.6"></div><span style="font:11px var(--mono);color:var(--fg)">manager</span></div>
-        <div class="sk" style="height:2px;width:clamp(16px,6vw,60px)"></div>
-        <div class="col" style="flex:0 0 auto;align-items:center;gap:6px"><div class="sk" style="width:64px;height:48px"></div><span style="font:11px var(--mono);color:var(--dim)">worker</span></div>
-        <div class="sk" style="height:2px;width:clamp(16px,6vw,60px)"></div>
-        <div class="col" style="flex:0 0 auto;align-items:center;gap:6px"><div class="sk" style="width:64px;height:48px"></div><span style="font:11px var(--mono);color:var(--dim)">worker</span></div>
-      </div>`,
   },
   {
     title: "Mentor",
@@ -183,7 +329,6 @@ window.PROJECTS=[
     statusKind: "dev",
     filter: "study",
     color: "c-ai",
-    wide: true,
     desc: "Sistema de agentes no Claude Code para estudo contínuo: um mentor que orienta sem escrever código, com bloqueio técnico de edição, e subagentes especializados por tema que geram exercícios e acompanham a evolução. Os exercícios são publicados direto no Compila.",
     chips: ["Claude Code", "Subagentes", "Skills", "Hooks", "Plugins"],
     link: {text: "Projeto pessoal"},
@@ -199,50 +344,6 @@ window.PROJECTS=[
         <div class="row" style="align-items:center;gap:10px;padding-left:22px"><span>├─</span><span style="color:var(--fg)">java</span><div class="sk" style="height:7px;width:22%"></div></div>
         <div class="row" style="align-items:center;gap:10px;padding-left:22px"><span>├─</span><span style="color:var(--fg)">t-sql</span><div class="sk" style="height:7px;width:28%"></div></div>
         <div class="row" style="align-items:center;gap:10px;padding-left:22px"><span>└─</span><span style="color:var(--fg)">exercícios</span><div class="sk c" style="height:7px;width:18%;opacity:.6"></div></div>
-      </div>`,
-  },
-  {
-    title: "Compila",
-    status: "MVP",
-    statusKind: "dev",
-    filter: "study",
-    image: "assets/img/projetos/compila.webp",
-    color: "node",
-    desc: "Plataforma de prática de programação com trilhas de SQL, Python, Java, C e C++ e mais de 460 exercícios com correção automática na hora. SQL e Python rodam no navegador; Java, C e C++ são compilados num servidor isolado. A IA roda pela conta de cada usuário, sem custo de API para a plataforma.",
-    chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "IA"],
-    link: {text: "compila.vercel.app", href: "https://compila.vercel.app/"},
-    en: {
-      status: "MVP",
-      desc: "Coding practice platform with SQL, Python, Java, C and C++ tracks and over 460 exercises with instant automatic grading. SQL and Python run in the browser; Java, C and C++ are compiled on an isolated server. AI runs on each user's own account, with no API cost for the platform.",
-      chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "AI"],
-    },
-    shot: `
-      <div class="win">
-        <div class="row"><div class="col" style="flex:.9"><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:65%"></div><div class="sk c" style="height:20px;width:45%;opacity:.6;margin-top:6px"></div></div>
-        <div class="col" style="flex:1.1;background:var(--surface);border-radius:6px;padding:8px"><div class="sk" style="height:6px;width:50%"></div><div class="sk" style="height:6px;width:80%"></div><div class="sk" style="height:6px;width:40%"></div><div class="sk" style="height:6px;width:70%"></div></div></div>
-      </div>`,
-  },
-  {
-    title: "Vekra",
-    status: "Em desenvolvimento",
-    statusKind: "dev",
-    filter: "study",
-    color: "accent",
-    desc: "PWA de produtividade com kanban semanal, editor de documentos em blocos, workspaces com papéis de acesso e sincronização offline-first.",
-    chips: ["Angular", "TypeScript", "Supabase", "IndexedDB"],
-    link: {text: "Em desenvolvimento"},
-    en: {
-      status: "In development",
-      desc: "Productivity PWA with a weekly kanban, block-based document editor, workspaces with access roles and offline-first sync.",
-      link: {text: "In development"},
-    },
-    shot: `
-      <div class="win">
-        <div class="row" style="height:100%">
-          <div class="col"><div class="sk" style="height:8px;width:50%"></div><div class="sk" style="height:26px"></div><div class="sk c" style="height:26px;opacity:.5"></div></div>
-          <div class="col"><div class="sk" style="height:8px;width:50%"></div><div class="sk" style="height:26px"></div></div>
-          <div class="col"><div class="sk" style="height:8px;width:50%"></div><div class="sk" style="height:26px"></div><div class="sk" style="height:26px"></div></div>
-        </div>
       </div>`,
   },
   {

@@ -16,6 +16,7 @@ window.I18N_EN={
   'cta.projects':'View projects',
   'cta.cv':'Résumé (PT)',
   'cta.demo':'Interactive demo',
+  'badge.featured':'Featured',
 
   'about.label':'About',
   'about.title':'I learned by building what the operation needed.',
