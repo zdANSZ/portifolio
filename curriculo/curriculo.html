@@ -50,43 +50,49 @@ li::marker{color:var(--accent)}
   </div>
 
   <h2>Resumo</h2>
-  <p>Desenvolvedor full stack e estudante de ADS no IFSP. Comecei na área administrativa de uma rede de pousadas e passei a construir as ferramentas da equipe, o que virou o sistema de gestão da empresa. Cuido do ciclo inteiro (dados, APIs, interface, servidor e deploy) e uso agentes de IA no fluxo de desenvolvimento, do planejamento à revisão. Foco em software em produção, com atenção a segurança e testes.</p>
+  <p>Desenvolvedor full stack e estudante de ADS no IFSP. Comecei na área administrativa de uma rede de pousadas e passei a construir os sistemas da empresa. Cuido do ciclo inteiro (dados, APIs, interface, servidor e deploy), uso agentes de IA no desenvolvimento e foco em software em produção, com segurança e testes.</p>
 
   <h2>Experiência</h2>
   <div class="item">
     <div class="head"><h3>Pousadas D'Biagy <span>· Auxiliar Administrativo</span></h3><span class="when">jul/2025 – atual</span></div>
     <ul>
-      <li>Além das rotinas administrativas, desenvolvi por iniciativa própria o sistema de gestão operacional usado diariamente pelos setores de governança, manutenção, compras e estoque, com acesso por cargo, trilha de auditoria, upload de documentos e testes automatizados da API.</li>
+      <li>Além das rotinas administrativas, desenvolvi por iniciativa própria o sistema de gestão usado diariamente por governança, manutenção, compras e estoque, com acesso por cargo, trilha de auditoria e testes da API.</li>
+      <li>Criei o <b>Rota D'Biagy</b> (app.familiadbiagy.com.br), guia da estadia aberto pelo QR code do quarto, em português e inglês, que substituiu um app alugado: PWA em Next.js com roteiros no mapa e 177 testes.</li>
       <li>Criei um serviço em Node.js integrado ao sistema que envia tarefas, alertas e relatórios às equipes pelo WhatsApp, com painel web para agendar e controlar os envios.</li>
-      <li>Montei e administro o servidor Linux na Oracle Cloud que hospeda os sistemas: Nginx e PHP-FPM, processos Node com PM2, deploy via Git com chaves SSH, manutenção agendada com alerta automático e recuperação de incidentes em produção.</li>
+      <li>Montei e administro o servidor Linux na Oracle Cloud que hospeda os sistemas: Nginx, PHP-FPM, PM2, deploy via Git com chaves SSH e manutenção agendada com alerta automático.</li>
     </ul>
-    <p class="tech">PHP · JavaScript · Node.js · PostgreSQL · Supabase · Tailwind · Linux · Nginx · PM2</p>
+    <p class="tech">PHP · JavaScript · TypeScript · Next.js · Node.js · PostgreSQL · Supabase · Linux · Nginx · PM2</p>
   </div>
 
   <h2>Projetos</h2>
   <div class="item">
+    <div class="head"><h3>Vekra <span>· produção de conteúdo para criadores</span></h3><span class="when">Em uso</span></div>
+    <p>Do vídeo bruto ao post no ar: edita e legenda no estilo do criador, aprova pelo WhatsApp, publica pela API do Instagram, coleta métricas e gera roteiros com agentes de IA. App multicliente.</p>
+    <p class="tech">Python · Whisper · ffmpeg · Supabase · pg_cron · Instagram Graph API · Claude</p>
+  </div>
+  <div class="item">
     <div class="head"><h3>Zapedix <span>· SaaS de cardápio digital</span></h3><span class="when">Em produção</span></div>
-    <p>Plataforma multi-tenant em que o pedido chega pronto no WhatsApp da loja. Painel com crediário, faturamento e catálogo, isolamento de dados por cliente (RLS) e suíte de testes de permissão.</p>
+    <p>Multi-tenant: o pedido chega pronto no WhatsApp da loja. Painel com crediário e faturamento, isolamento por cliente (RLS) e testes de permissão.</p>
     <p class="tech">PostgreSQL · Supabase · Node.js · Chart.js</p>
   </div>
   <div class="item">
-    <div class="head"><h3>Cluster de servidores <span>· IFSP</span></h3><span class="when">Acadêmico</span></div>
-    <p>Servidor da faculdade montado com três PCs: Debian 13 em cada nó, cluster Docker Swarm (1 manager, 2 workers), armazenamento compartilhado via NFS, firewall UFW, rede privada com Tailscale e serviços systemd.</p>
-    <p class="tech">Debian · Docker Swarm · NFS · Tailscale · systemd</p>
+    <div class="head"><h3>Prospekta <span>· prospecção pelo WhatsApp com IA</span></h3><span class="when">Em desenvolvimento</span></div>
+    <p>Busca empresas no Google Maps e um assistente de IA aborda os donos, passando a conversa ao usuário quando há interesse; regras barram promessas e dados sensíveis são mascarados.</p>
+    <p class="tech">Next.js · TypeScript · Supabase · RLS · Claude API · Google Places API</p>
   </div>
   <div class="item">
-    <div class="head"><h3>API Proteção Animal <span>· IFSP</span></h3><span class="when">Acadêmico</span></div>
-    <p>API REST para uma ONG, com autenticação JWT, perfis de usuário e administrador, senhas com BCrypt e versionamento do banco com migrations.</p>
-    <p class="tech">Java 17 · Spring Boot 3 · JPA · MySQL · Flyway</p>
+    <div class="head"><h3>Compila <span>· compila.vercel.app</span></h3><span class="when">MVP</span></div>
+    <p>Prática de programação em SQL, Python, Java, C e C++, com mais de 460 exercícios e correção automática.</p>
+    <p class="tech">JavaScript · Supabase · SQL · Python · Java · C / C++</p>
   </div>
 
   <h2>Competências técnicas</h2>
   <dl class="skills">
     <dt>Back-end</dt><dd>Java, Spring Boot, Node.js, Python, PHP, APIs REST, JWT / OAuth</dd>
-    <dt>Front-end</dt><dd>TypeScript, JavaScript, Angular, Tailwind CSS, HTML e CSS</dd>
+    <dt>Front-end</dt><dd>TypeScript, JavaScript, React, Next.js, Angular, Tailwind CSS, HTML e CSS</dd>
     <dt>Dados</dt><dd>PostgreSQL, SQL Server, MySQL, MongoDB, Supabase, RLS</dd>
     <dt>DevOps e Cloud</dt><dd>Linux, Docker, Nginx, Oracle Cloud, Git</dd>
-    <dt>Práticas</dt><dd>Testes automatizados, segurança de aplicações, orquestração de agentes de IA</dd>
+    <dt>Práticas</dt><dd>Testes automatizados, segurança de aplicações, agentes de IA (Claude API), PWA</dd>
   </dl>
 
   <div class="cols">
