@@ -21,11 +21,10 @@ window.PROJECTS=[
     destaque: true,
     desc: "Produção de conteúdo para criadores, do vídeo bruto ao post no ar. Transcreve com Whisper, edita e legenda com ffmpeg no estilo de cada criador, envia para aprovação pelo WhatsApp, agenda e publica pela API do Instagram, coleta métricas diárias e gera roteiros semanais com agentes de IA. Nasceu como o pipeline de um criador e virou um app multicliente com planos.",
     chips: ["Python", "Whisper", "ffmpeg", "Supabase", "pg_cron", "Instagram Graph API", "Claude"],
-    link: {text: "Em uso com um criador"},
+    link: {text: "vekra-nine.vercel.app", href: "https://vekra-nine.vercel.app/"},
     en: {
       status: "In use",
       desc: "Content production for creators, from raw video to a published post. Transcribes with Whisper, edits and captions with ffmpeg in each creator's style, sends drafts for approval on WhatsApp, schedules and publishes through the Instagram API, collects daily metrics and writes weekly scripts with AI agents. It started as one creator's pipeline and became a multi-client app with plans.",
-      link: {text: "In use with a creator"},
     },
   },
   {
