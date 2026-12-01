@@ -28,20 +28,25 @@ window.PROJECTS=[
     },
   },
   {
-    title: "Mídia kit Lucas Pugliessa",
-    status: "Entregue",
-    filter: "sys",
-    image: "assets/img/projetos/lucas-pugliessa.webp",
-    color: "c-ai",
-    desc: "Landing page de mídia kit para um criador de conteúdo, com storytelling por rolagem: atos fixos na tela, frames desenhados em canvas, tipografia gigante em camadas e transições contínuas.",
-    chips: ["Vite", "JavaScript", "GSAP", "ScrollTrigger", "Lenis"],
-    link: {text: "Projeto para cliente"},
+    title: "Compila",
+    status: "MVP",
+    statusKind: "dev",
+    filter: "study",
+    image: "assets/img/projetos/compila.webp",
+    color: "node",
+    desc: "Plataforma de prática de programação com trilhas de SQL, Python, Java, C e C++ e mais de 460 exercícios com correção automática na hora. SQL e Python rodam no navegador; Java, C e C++ são compilados num servidor isolado. A IA roda pela conta de cada usuário, sem custo de API para a plataforma.",
+    chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "IA"],
+    link: {text: "compila.vercel.app", href: "https://compila.vercel.app/"},
     en: {
-      title: "Lucas Pugliessa media kit",
-      status: "Delivered",
-      desc: "Media kit landing page for a content creator, with scroll-driven storytelling: pinned acts, frames drawn on canvas, layered giant typography and continuous transitions.",
-      link: {text: "Client project"},
+      status: "MVP",
+      desc: "Coding practice platform with SQL, Python, Java, C and C++ tracks and over 460 exercises with instant automatic grading. SQL and Python run in the browser; Java, C and C++ are compiled on an isolated server. AI runs on each user's own account, with no API cost for the platform.",
+      chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "AI"],
     },
+    shot: `
+      <div class="win">
+        <div class="row"><div class="col" style="flex:.9"><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:65%"></div><div class="sk c" style="height:20px;width:45%;opacity:.6;margin-top:6px"></div></div>
+        <div class="col" style="flex:1.1;background:var(--surface);border-radius:6px;padding:8px"><div class="sk" style="height:6px;width:50%"></div><div class="sk" style="height:6px;width:80%"></div><div class="sk" style="height:6px;width:40%"></div><div class="sk" style="height:6px;width:70%"></div></div></div>
+      </div>`,
   },
   {
     title: "Rota D'Biagy",
@@ -60,18 +65,18 @@ window.PROJECTS=[
     },
   },
   {
-    title: "Cardápio Forneria D'Biagy",
-    status: "Entregue",
+    title: "Restaurante Milá",
+    status: "Em uso",
     filter: "sys",
-    image: "assets/img/projetos/forneria.webp",
-    color: "c-infra",
-    desc: "Cardápio digital da pizzaria das pousadas: entradas, pizzas salgadas e doces, bebidas e carta de vinhos, com pedido pelo WhatsApp. O conteúdo depois passou a fazer parte do Rota D'Biagy.",
-    chips: ["HTML", "CSS", "JavaScript"],
-    link: {text: "GitHub", href: "https://github.com/zdANSZ/cardapio-web"},
+    image: "assets/img/projetos/restaurante-mila.webp",
+    color: "c-data",
+    desc: "Dois sistemas para um restaurante. No estoque, a compra nasce da contagem e passa por crítica, cotação entre fornecedores e pedidos separados por fornecedor. No logbook dos turnos, a IA lê as notas de fechamento por foto, o caixa é conferido às cegas e o bot avisa no WhatsApp quando não bate.",
+    chips: ["JavaScript", "Supabase", "Edge Functions", "Gemini", "Vercel"],
+    link: {text: "Uso interno"},
     en: {
-      title: "Forneria D'Biagy menu",
-      status: "Delivered",
-      desc: "Digital menu for the inns' pizzeria: starters, savory and sweet pizzas, drinks and wine list, with ordering on WhatsApp. Its content later became part of Rota D'Biagy.",
+      status: "In use",
+      desc: "Two systems for a restaurant. In inventory, purchases start from the stock count and go through review, supplier quotes and orders split by supplier. In the shift logbook, AI reads closing receipts from photos, the cash count is blind-checked and a bot warns on WhatsApp when it doesn't match.",
+      link: {text: "Internal use"},
     },
   },
   {
@@ -95,6 +100,49 @@ window.PROJECTS=[
           <div class="col" style="flex:1 1 40%"><div class="sk" style="height:40px"></div><div class="sk" style="height:7px;width:70%"></div></div>
           <div class="col" style="flex:1 1 40%"><div class="sk" style="height:40px"></div><div class="sk" style="height:7px;width:55%"></div></div>
           <div class="sk c" style="height:18px;flex:1 1 100%;opacity:.7"></div>
+        </div>
+      </div>`,
+  },
+  {
+    title: "Mídia kit Lucas Pugliessa",
+    status: "Entregue",
+    filter: "sys",
+    image: "assets/img/projetos/lucas-pugliessa.webp",
+    color: "c-ai",
+    desc: "Landing page de mídia kit para um criador de conteúdo, com storytelling por rolagem: atos fixos na tela, frames desenhados em canvas, tipografia gigante em camadas e transições contínuas.",
+    chips: ["Vite", "JavaScript", "GSAP", "ScrollTrigger", "Lenis"],
+    link: {text: "Projeto para cliente"},
+    en: {
+      title: "Lucas Pugliessa media kit",
+      status: "Delivered",
+      desc: "Media kit landing page for a content creator, with scroll-driven storytelling: pinned acts, frames drawn on canvas, layered giant typography and continuous transitions.",
+      link: {text: "Client project"},
+    },
+  },
+  {
+    title: "Sistema de Gestão Hoteleira",
+    status: "Em produção",
+    filter: "sys",
+    image: "assets/img/projetos/gestao-hoteleira.webp",
+    demo: "demos/gestao-hoteleira/index.html",
+    color: "node",
+    wide: true,
+    desc: "Sistema de gestão operacional de uma rede de pousadas, usado diariamente pelos setores de governança, manutenção, compras e estoque. Inclui autenticação com acesso por cargo, trilha de auditoria, upload de documentos e testes automatizados da API.",
+    chips: ["PHP", "JavaScript", "PostgreSQL", "Supabase", "Tailwind"],
+    link: {text: "Uso interno"},
+    en: {
+      title: "Hotel Management System",
+      status: "In production",
+      desc: "Operations management system for a chain of inns, used daily by housekeeping, maintenance, purchasing and inventory teams. Includes role-based access, audit trail, document uploads and automated API tests.",
+      link: {text: "Internal use"},
+    },
+    shot: `
+      <div class="win">
+        <div class="row" style="height:100%">
+          <div class="col" style="flex:.28"><div class="sk c" style="height:10px;width:70%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px;width:60%"></div><div class="sk" style="height:8px;width:75%"></div></div>
+          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk c" style="height:34px;opacity:.6"></div><div class="sk" style="height:34px"></div></div>
+          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px"></div></div>
+          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk c" style="height:34px;opacity:.35"></div></div>
         </div>
       </div>`,
   },
@@ -175,48 +223,6 @@ window.PROJECTS=[
       </div>`,
   },
   {
-    title: "Sistema de Gestão Hoteleira",
-    status: "Em produção",
-    filter: "sys",
-    image: "assets/img/projetos/gestao-hoteleira.webp",
-    demo: "demos/gestao-hoteleira/index.html",
-    color: "node",
-    wide: true,
-    desc: "Sistema de gestão operacional de uma rede de pousadas, usado diariamente pelos setores de governança, manutenção, compras e estoque. Inclui autenticação com acesso por cargo, trilha de auditoria, upload de documentos e testes automatizados da API.",
-    chips: ["PHP", "JavaScript", "PostgreSQL", "Supabase", "Tailwind"],
-    link: {text: "Uso interno"},
-    en: {
-      title: "Hotel Management System",
-      status: "In production",
-      desc: "Operations management system for a chain of inns, used daily by housekeeping, maintenance, purchasing and inventory teams. Includes role-based access, audit trail, document uploads and automated API tests.",
-      link: {text: "Internal use"},
-    },
-    shot: `
-      <div class="win">
-        <div class="row" style="height:100%">
-          <div class="col" style="flex:.28"><div class="sk c" style="height:10px;width:70%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px;width:60%"></div><div class="sk" style="height:8px;width:75%"></div></div>
-          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk c" style="height:34px;opacity:.6"></div><div class="sk" style="height:34px"></div></div>
-          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk" style="height:34px"></div><div class="sk" style="height:34px"></div></div>
-          <div class="col"><div class="sk" style="height:10px;width:40%"></div><div class="sk c" style="height:34px;opacity:.35"></div></div>
-        </div>
-      </div>`,
-  },
-  {
-    title: "Restaurante Milá",
-    status: "Em uso",
-    filter: "sys",
-    image: "assets/img/projetos/restaurante-mila.webp",
-    color: "c-data",
-    desc: "Dois sistemas para um restaurante. No estoque, a compra nasce da contagem e passa por crítica, cotação entre fornecedores e pedidos separados por fornecedor. No logbook dos turnos, a IA lê as notas de fechamento por foto, o caixa é conferido às cegas e o bot avisa no WhatsApp quando não bate.",
-    chips: ["JavaScript", "Supabase", "Edge Functions", "Gemini", "Vercel"],
-    link: {text: "Uso interno"},
-    en: {
-      status: "In use",
-      desc: "Two systems for a restaurant. In inventory, purchases start from the stock count and go through review, supplier quotes and orders split by supplier. In the shift logbook, AI reads closing receipts from photos, the cash count is blind-checked and a bot warns on WhatsApp when it doesn't match.",
-      link: {text: "Internal use"},
-    },
-  },
-  {
     title: "Infraestrutura em nuvem",
     status: "Em produção",
     filter: "infra",
@@ -241,25 +247,19 @@ window.PROJECTS=[
       </div>`,
   },
   {
-    title: "Compila",
-    status: "MVP",
-    statusKind: "dev",
-    filter: "study",
-    image: "assets/img/projetos/compila.webp",
-    color: "node",
-    desc: "Plataforma de prática de programação com trilhas de SQL, Python, Java, C e C++ e mais de 460 exercícios com correção automática na hora. SQL e Python rodam no navegador; Java, C e C++ são compilados num servidor isolado. A IA roda pela conta de cada usuário, sem custo de API para a plataforma.",
-    chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "IA"],
-    link: {text: "compila.vercel.app", href: "https://compila.vercel.app/"},
+    title: "Cardápio Forneria D'Biagy",
+    status: "Entregue",
+    filter: "sys",
+    image: "assets/img/projetos/forneria.webp",
+    color: "c-infra",
+    desc: "Cardápio digital da pizzaria das pousadas: entradas, pizzas salgadas e doces, bebidas e carta de vinhos, com pedido pelo WhatsApp. O conteúdo depois passou a fazer parte do Rota D'Biagy.",
+    chips: ["HTML", "CSS", "JavaScript"],
+    link: {text: "GitHub", href: "https://github.com/zdANSZ/cardapio-web"},
     en: {
-      status: "MVP",
-      desc: "Coding practice platform with SQL, Python, Java, C and C++ tracks and over 460 exercises with instant automatic grading. SQL and Python run in the browser; Java, C and C++ are compiled on an isolated server. AI runs on each user's own account, with no API cost for the platform.",
-      chips: ["SQL", "Python", "Java", "C / C++", "JavaScript", "Supabase", "AI"],
+      title: "Forneria D'Biagy menu",
+      status: "Delivered",
+      desc: "Digital menu for the inns' pizzeria: starters, savory and sweet pizzas, drinks and wine list, with ordering on WhatsApp. Its content later became part of Rota D'Biagy.",
     },
-    shot: `
-      <div class="win">
-        <div class="row"><div class="col" style="flex:.9"><div class="sk" style="height:8px;width:80%"></div><div class="sk" style="height:8px"></div><div class="sk" style="height:8px;width:65%"></div><div class="sk c" style="height:20px;width:45%;opacity:.6;margin-top:6px"></div></div>
-        <div class="col" style="flex:1.1;background:var(--surface);border-radius:6px;padding:8px"><div class="sk" style="height:6px;width:50%"></div><div class="sk" style="height:6px;width:80%"></div><div class="sk" style="height:6px;width:40%"></div><div class="sk" style="height:6px;width:70%"></div></div></div>
-      </div>`,
   },
   {
     title: "Cluster de servidores",

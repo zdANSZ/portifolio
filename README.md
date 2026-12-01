@@ -32,7 +32,7 @@ Desenvolvedor full stack, de Taubaté (SP), estudante de Análise e Desenvolvime
         └── main.js       # monta projetos e stack, filtros, brilho do cursor e animação do hero
 ```
 
-- **Novo projeto:** adicione um objeto em `assets/js/projects.js`; os campos estão descritos no topo do arquivo.
+- **Novo projeto:** adicione um objeto em `assets/js/projects.js`; os campos estão descritos no topo do arquivo. A ordem do arquivo é a ordem da grade: os 8 primeiros aparecem direto e o resto fica no botão "Ver todos os projetos" (constante `PRINCIPAIS` no `main.js`). Para a grade não ter buracos, alterne um card `wide` com um normal.
 - **Nova tecnologia:** adicione uma linha em `techs` no `main.js`; se tiver logo no Devicon, inclua o SVG em `icons.js` com a mesma chave.
 - **Textos em inglês:** o português fica no próprio `index.html`; marque o elemento com `data-i18n="chave"` e coloque a tradução em `assets/js/i18n.js`. Dá para abrir direto em inglês com `?lang=en` na URL.
 - **Demos de projetos:** cada demo é uma página estática em `demos/<projeto>/`, reescrita só com a interface e dados fictícios (sem código, API ou banco do sistema real). No card, os campos `image` e `demo` do `projects.js` mostram a captura e o link.

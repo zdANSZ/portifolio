@@ -8,9 +8,23 @@
 
   /* ---------- cards de projetos (dados em projects.js) ---------- */
   const projects=document.getElementById('projects');
-  let filter='all';
-  function applyFilter(){projects.querySelectorAll('.card').forEach(c=>{c.hidden=!(filter==='all'||c.dataset.s===filter)});}
+  /* Em "Todos" aparecem só os PRINCIPAIS primeiros; o resto abre no botão "Ver todos".
+     Com um filtro ativo, todos os projetos daquela área aparecem. */
+  const PRINCIPAIS=8,more=document.getElementById('moreProjects');
+  let filter='all',expanded=false,curLang='pt';
+  function applyFilter(){
+    projects.querySelectorAll('.card').forEach((c,i)=>{c.hidden=filter==='all'?(!expanded&&i>=PRINCIPAIS):c.dataset.s!==filter;});
+    const total=window.PROJECTS.length;
+    more.hidden=filter!=='all'||total<=PRINCIPAIS;
+    more.setAttribute('aria-expanded',expanded);
+    more.textContent=expanded?(curLang==='en'?EN['projects.less']:'Mostrar menos'):(curLang==='en'?EN['projects.all']:'Ver todos os projetos')+` (${total})`;
+  }
+  more.addEventListener('click',()=>{
+    expanded=!expanded;applyFilter();
+    if(!expanded)document.getElementById('projetos').scrollIntoView({block:'start'});
+  });
   function renderProjects(lang){
+    curLang=lang;
     projects.innerHTML=window.PROJECTS.map(base=>{
       const p=lang==='en'&&base.en?{...base,...base.en,link:{...base.link,...base.en.link}}:base;
       return `
@@ -38,11 +52,11 @@
   const {DEVICONS,GENERIC}=window;
   const groups={back:['Back-end','var(--node)'],front:['Front-end','var(--accent)'],data:['Dados','var(--c-data)'],infra:['DevOps e Cloud','var(--c-infra)'],more:['Práticas','var(--c-ai)']};
   const techs=[
-    ['java','Java','back'],['spring','Spring Boot','back'],['nodejs','Node.js','back'],['python','Python','back'],['php','PHP','back'],
-    ['typescript','TypeScript','front'],['javascript','JavaScript','front'],['angular','Angular','front'],['tailwindcss','Tailwind CSS','front'],['html5','HTML e CSS','front'],
-    ['postgresql','PostgreSQL','data'],['sqlserver','SQL Server','data'],['mysql','MySQL','data'],['mongodb','MongoDB','data'],['supabase','Supabase','data'],
+    ['nodejs','Node.js','back'],['python','Python','back'],['php','PHP','back'],['java','Java','back'],['spring','Spring Boot','back'],
+    ['typescript','TypeScript','front'],['javascript','JavaScript','front'],['react','React','front'],['nextjs','Next.js','front'],['tailwindcss','Tailwind CSS','front'],
+    ['postgresql','PostgreSQL','data'],['supabase','Supabase','data'],['mysql','MySQL','data'],['sqlserver','SQL Server','data'],['mongodb','MongoDB','data'],
     ['linux','Linux','infra'],['docker','Docker','infra'],['nginx','Nginx','infra'],['oracle','Oracle Cloud','infra'],['git','Git','infra'],
-    ['api','APIs REST','more'],['jwt','JWT / OAuth','more'],['sec','RLS e segurança','more'],['tst','Testes automatizados','more'],['ai','Orquestração de IA','more'],
+    ['ai','Agentes de IA','more'],['integ','WhatsApp e Instagram','more'],['api','APIs REST','more'],['sec','RLS e segurança','more'],['tst','Testes automatizados','more'],
   ];
   const tiles=document.getElementById('tiles'),legend=document.getElementById('legend');
   techs.forEach(([s,n,g],i)=>{
