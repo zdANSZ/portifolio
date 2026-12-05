@@ -6,42 +6,85 @@
   function follow(el,xv,yv){el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty(xv,(e.clientX-r.left)+'px');el.style.setProperty(yv,(e.clientY-r.top)+'px');});}
   follow(document.getElementById('contato'),'--gx','--gy');
 
-  /* ---------- cards de projetos (dados em projects.js) ---------- */
-  const projects=document.getElementById('projects');
-  /* Em "Todos" aparecem só os PRINCIPAIS primeiros; o resto abre no botão "Ver todos".
-     Com um filtro ativo, todos os projetos daquela área aparecem. */
-  const PRINCIPAIS=8,more=document.getElementById('moreProjects');
-  let filter='all',expanded=false,curLang='pt';
-  function applyFilter(){
-    projects.querySelectorAll('.card').forEach((c,i)=>{c.hidden=filter==='all'?(!expanded&&i>=PRINCIPAIS):c.dataset.s!==filter;});
-    const total=window.PROJECTS.length;
-    more.hidden=filter!=='all'||total<=PRINCIPAIS;
-    more.setAttribute('aria-expanded',expanded);
-    more.textContent=expanded?(curLang==='en'?EN['projects.less']:'Mostrar menos'):(curLang==='en'?EN['projects.all']:'Ver todos os projetos')+` (${total})`;
+  /* ---------- projetos (dados em projects.js) ----------
+     Os que têm `featured` viram blocos grandes, na ordem do número; o resto vai
+     para a lista "Outros projetos", que filtra pelas abas e abre os detalhes. */
+  const featuredEl=document.getElementById('featured'),projects=document.getElementById('projects');
+  const preview=document.getElementById('idxPreview'),previewImg=preview.querySelector('img');
+  const countEl=document.getElementById('projCount');
+  const hover=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  let filter='all';
+  const T=(lang,pt,key)=>lang==='en'?EN[key]:pt;
+  const pick=(base,lang)=>lang==='en'&&base.en?{...base,...base.en,link:{...base.link,...base.en.link}}:base;
+  const CAT={produto:'Produto próprio',empresa:'Para empresas e clientes',estudo:'Estudos e pessoais'};
+  const pad=n=>String(n).padStart(2,'0');
+  const arrow='<span aria-hidden="true">↗</span>';
+  function linksHtml(p,lang,cls){
+    let h='';
+    if(p.demo)h+=`<a class="${cls} primary" href="${p.demo}">${T(lang,'Ver demo interativa','cta.demo')} ${arrow}</a>`;
+    if(p.link.href)h+=`<a class="${cls}${p.demo?'':' primary'}" href="${p.link.href}" target="_blank" rel="noopener">${p.link.text} ${arrow}</a>`;
+    else h+=`<span class="${cls} note">${p.link.text}</span>`;
+    return h;
   }
-  more.addEventListener('click',()=>{
-    expanded=!expanded;applyFilter();
-    if(!expanded)document.getElementById('projetos').scrollIntoView({block:'start'});
-  });
+  function applyFilter(){
+    projects.querySelectorAll('.idx-row').forEach(r=>{r.hidden=!(filter==='all'||r.dataset.s===filter);});
+  }
   function renderProjects(lang){
     curLang=lang;
-    projects.innerHTML=window.PROJECTS.map(base=>{
-      const p=lang==='en'&&base.en?{...base,...base.en,link:{...base.link,...base.en.link}}:base;
-      return `
-    <article class="card${p.wide?' wide':''}" data-s="${p.filter}" style="--c:var(--${p.color})">
-      <div class="shot">${p.destaque?`<span class="badge">${lang==='en'?EN['badge.featured']:'Destaque'}</span>`:''}${p.image?`<a class="win win-img" href="${p.demo||p.link.href||p.image}"${!p.demo&&p.link.href?' target="_blank" rel="noopener"':''} tabindex="-1" aria-hidden="true"><img src="${p.image}" alt="" loading="lazy" decoding="async"></a>`:p.shot}</div>
-      <div class="body">
-        <div class="top"><h3>${p.title}</h3><span class="status${p.statusKind?' '+p.statusKind:''}">${p.status}</span></div>
-        <p>${p.desc}</p>
-        <div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div>
-        <div class="links">${p.demo?`<a href="${p.demo}">${lang==='en'?EN['cta.demo']:'Ver demo interativa'} <span aria-hidden="true">↗</span></a>`:''}${p.link.href?`<a href="${p.link.href}" target="_blank" rel="noopener">${p.link.text} <span aria-hidden="true">↗</span></a>`:`<span>${p.link.text}</span>`}</div>
-      </div>
-    </article>`;}).join('');
-    projects.querySelectorAll('.card').forEach(c=>follow(c,'--mx','--my'));
+    const all=window.PROJECTS.map(b=>pick(b,lang));
+    const feat=all.filter(p=>p.featured).sort((a,b)=>a.featured-b.featured);
+    const rest=all.filter(p=>!p.featured);
+    countEl.textContent=(lang==='en'?EN['projects.count']:'{n} projetos · {f} em destaque').replace('{n}',all.length).replace('{f}',feat.length);
+
+    featuredEl.innerHTML=feat.map((p,i)=>`
+      <article class="feat${i%2?' flip':''}" style="--b:${p.brand}">
+        <a class="feat-media" href="${p.demo||p.link.href||'#'}"${!p.demo&&p.link.href?' target="_blank" rel="noopener"':''}${!p.demo&&!p.link.href?' tabindex="-1" aria-disabled="true"':''} aria-label="${p.title}">
+          <span class="dots" aria-hidden="true"></span>
+          <span class="frame"><i></i><img src="${p.image}" alt="" loading="lazy" decoding="async"></span>
+        </a>
+        <div class="feat-body">
+          <div class="feat-meta"><span class="feat-n">${pad(p.featured)}</span><span>${T(lang,CAT[p.filter],'cat.'+p.filter)}</span><span class="status${p.statusKind?' '+p.statusKind:''}">${p.status}</span></div>
+          <h3>${p.title}</h3>
+          <p class="feat-tag">${p.tagline}</p>
+          <p class="feat-desc">${p.desc}</p>
+          <ul class="feat-facts">${p.facts.map(f=>`<li>${f}</li>`).join('')}</ul>
+          <div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div>
+          <div class="feat-links">${linksHtml(p,lang,'flink')}</div>
+        </div>
+      </article>`).join('');
+
+    projects.innerHTML=rest.map((p,i)=>`
+      <details class="idx-row" data-s="${p.filter}" style="--b:${p.brand}"${p.image?` data-img="${p.image}"`:''}>
+        <summary>
+          <span class="idx-n">${pad(i+feat.length+1)}</span>
+          <span class="idx-name"><b>${p.title}</b><small>${p.tagline}</small></span>
+          <span class="idx-stack">${p.chips.slice(0,3).join(' · ')}</span>
+          <span class="status${p.statusKind?' '+p.statusKind:''}">${p.status}</span>
+          <span class="idx-plus" aria-hidden="true"></span>
+        </summary>
+        <div class="idx-more">
+          ${p.image?`<img src="${p.image}" alt="" loading="lazy" decoding="async">`:''}
+          <div>
+            <p>${p.desc}</p>
+            <div class="chips">${p.chips.map(c=>`<span>${c}</span>`).join('')}</div>
+            <div class="feat-links">${linksHtml(p,lang,'flink')}</div>
+          </div>
+        </div>
+      </details>`).join('');
+
+    featuredEl.querySelectorAll('.feat-media').forEach(el=>follow(el,'--mx','--my'));
+    if(hover)projects.querySelectorAll('.idx-row[data-img]').forEach(r=>{
+      const s=r.querySelector('summary');
+      s.addEventListener('pointerenter',()=>{if(r.open)return;previewImg.src=r.dataset.img;preview.style.setProperty('--b',r.style.getPropertyValue('--b'));preview.classList.add('on');});
+      s.addEventListener('pointerleave',()=>preview.classList.remove('on'));
+      s.addEventListener('pointermove',e=>{preview.style.transform=`translate(${e.clientX+24}px,${e.clientY-90}px)`;});
+      r.addEventListener('toggle',()=>preview.classList.remove('on'));
+    });
     applyFilter();
   }
+  let curLang='pt';
 
-  /* ---------- filtros de projetos ---------- */
+  /* ---------- abas da lista ---------- */
   const fb=document.querySelectorAll('.filters button');
   fb.forEach(b=>b.addEventListener('click',()=>{
     fb.forEach(x=>x.setAttribute('aria-pressed',x===b));

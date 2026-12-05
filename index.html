@@ -112,16 +112,24 @@
     <span class="label" data-i18n="projects.label">Projetos</span>
     <div class="sec-head">
       <h2 data-i18n="projects.title">Trabalho selecionado</h2>
-      <div class="filters" role="group" aria-label="Filtrar projetos" data-i18n-aria="filters.aria">
-        <button type="button" data-f="all" aria-pressed="true" data-i18n="filters.all">Todos</button>
-        <button type="button" data-f="sys" aria-pressed="false" data-i18n="filters.sys">Sistemas</button>
-        <button type="button" data-f="infra" aria-pressed="false" data-i18n="filters.infra">Infraestrutura</button>
-        <button type="button" data-f="study" aria-pressed="false" data-i18n="filters.study">Estudos e pessoais</button>
-      </div>
+      <p class="sec-note" id="projCount"></p>
     </div>
 
-    <div class="projects" id="projects"></div>
-    <div class="more-wrap"><button type="button" class="btn" id="moreProjects" aria-controls="projects" aria-expanded="false">Ver todos os projetos</button></div>
+    <div class="feat-list" id="featured"></div>
+
+    <div class="idx">
+      <div class="idx-head">
+        <h3 data-i18n="projects.more">Outros projetos</h3>
+        <div class="filters" role="group" aria-label="Filtrar projetos" data-i18n-aria="filters.aria">
+          <button type="button" data-f="all" aria-pressed="true" data-i18n="filters.all">Todos</button>
+          <button type="button" data-f="produto" aria-pressed="false" data-i18n="filters.produto">Produtos</button>
+          <button type="button" data-f="empresa" aria-pressed="false" data-i18n="filters.empresa">Empresas e clientes</button>
+          <button type="button" data-f="estudo" aria-pressed="false" data-i18n="filters.estudo">Estudos e pessoais</button>
+        </div>
+      </div>
+      <div class="idx-list" id="projects"></div>
+    </div>
+    <div class="idx-preview" id="idxPreview" aria-hidden="true"><img alt=""></div>
   </section>
 
   <section id="contato">
