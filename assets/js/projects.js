@@ -91,14 +91,13 @@ window.PROJECTS=[
     tagline: "Estoque, compras e caixa de um restaurante",
     image: "assets/img/projetos/restaurante-mila.webp",
     color: "c-data",
-    desc: "Dois sistemas para um restaurante. No estoque, a compra nasce da contagem e passa por crítica, cotação entre fornecedores e pedidos separados por fornecedor. No logbook dos turnos, a IA lê as notas de fechamento por foto, o caixa é conferido às cegas e o bot avisa no WhatsApp quando não bate.",
+    desc: "O site do restaurante e dois sistemas internos. No estoque, a compra nasce da contagem e passa por crítica, cotação entre fornecedores e pedidos separados por fornecedor. No logbook dos turnos, a IA lê as notas de fechamento por foto, o caixa é conferido às cegas e o bot avisa no WhatsApp quando não bate.",
     chips: ["JavaScript", "Supabase", "Edge Functions", "Gemini", "Vercel"],
-    link: {text: "Uso interno"},
+    link: {text: "milarestaurante.com.br", href: "https://www.milarestaurante.com.br/"},
     en: {
       tagline: "Inventory, purchasing and cash for a restaurant",
       status: "In use",
-      desc: "Two systems for a restaurant. In inventory, purchases start from the stock count and go through review, supplier quotes and orders split by supplier. In the shift logbook, AI reads closing receipts from photos, the cash count is blind-checked and a bot warns on WhatsApp when it doesn't match.",
-      link: {text: "Internal use"},
+      desc: "The restaurant's website and two internal systems. In inventory, purchases start from the stock count and go through review, supplier quotes and orders split by supplier. In the shift logbook, AI reads closing receipts from photos, the cash count is blind-checked and a bot warns on WhatsApp when it doesn't match.",
     },
   },
   {
